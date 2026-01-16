@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japanese Dessert Market Insight 2030</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Neutrals & Matcha/Berry Accents 
+         Background: #FDFBF7 (Cream)
+         Cards: #FFFFFF (White)
+         Text Main: #4A403A (Dark Mocha)
+         Text Secondary: #8C8480 (Taupe)
+         Accent 1 (Trend/Western): #D46A6A (Muted Strawberry)
+         Accent 2 (Japanese): #88B04B (Matcha)
+         Accent 3 (Ice Cream): #E8C35C (Custard)
+         Accent 4 (Retail): #7CAFC2 (Sky)
+    -->
+
+    <style>
+        body {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            background-color: #FDFBF7;
+            color: #4A403A;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Shippori Mincho', serif;
+        }
+        
+        /* Chart Container Styling - MANDATORY Compliance */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        /* Custom Scrollbar for internal overflow if needed */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #D5CDC5;
+            border-radius: 3px;
+        }
+
+        /* Timeline vertical line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background-color: #E5E0D8;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        /* Interactive Element States */
+        .nav-btn.active {
+            background-color: #4A403A;
+            color: #FFFFFF;
+        }
+        .nav-btn:hover:not(.active) {
+            background-color: #EFEBE5;
+        }
+        
+        .tab-btn.active {
+            border-bottom: 3px solid #D46A6A;
+            color: #D46A6A;
+            font-weight: 700;
+        }
+        
+        .swot-card {
+            transition: all 0.3s ease;
+        }
+        .swot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-100 selection:text-red-900">
+
+    <!-- HERO SECTION -->
+    <header class="w-full bg-white shadow-sm border-b border-stone-100 pt-16 pb-12 px-4 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-stone-100 text-stone-500 text-xs font-bold tracking-widest mb-4">MARKET ANALYSIS REPORT 2021-2030</span>
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-stone-800 leading-tight">
+                日本のデザート市場：<br><span class="text-red-400">伝統</span>と<span class="text-green-600">革新</span>の融合
+            </h1>
+            <p class="text-lg md:text-xl text-stone-500 max-w-2xl mx-auto leading-relaxed">
+                インバウンド回復、健康志向、そしてプレミアム化。<br>
+                変化する消費者心理と市場の未来を読み解くインタラクティブ・レポート。
+            </p>
+            
+            <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div class="bg-stone-50 rounded-xl p-4">
+                    <div class="text-xs text-stone-400 font-bold uppercase">2024市場規模(見込)</div>
+                    <div class="text-2xl md:text-3xl font-bold text-stone-700 mt-1">2.35<span class="text-sm font-normal text-stone-400 ml-1">兆円</span></div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4">
+                    <div class="text-xs text-stone-400 font-bold uppercase">2030予測</div>
+                    <div class="text-2xl md:text-3xl font-bold text-red-400 mt-1">2.58<span class="text-sm font-normal text-stone-400 ml-1">兆円</span></div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4">
+                    <div class="text-xs text-stone-400 font-bold uppercase">最大シェア</div>
+                    <div class="text-lg md:text-xl font-bold text-stone-700 mt-2">洋菓子 <span class="text-sm text-stone-400">43%</span></div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4">
+                    <div class="text-xs text-stone-400 font-bold uppercase">成長キーワード</div>
+                    <div class="text-lg md:text-xl font-bold text-green-600 mt-2">インバウンド</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 overflow-x-auto">
+            <div class="flex space-x-2 py-3 min-w-max">
+                <button onclick="scrollToSection('trends')" class="nav-btn active px-4 py-2 rounded-lg text-sm font-medium transition-colors">市場推移</button>
+                <button onclick="scrollToSection('composition')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors">シェア構成</button>
+                <button onclick="scrollToSection('strategy')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors">環境分析 (PEST/3C)</button>
+                <button onclick="scrollToSection('competition')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors">競争要因 (5 Forces)</button>
+                <button onclick="scrollToSection('swot')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors">SWOT分析</button>
+                <button onclick="scrollToSection('roadmap')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors">ロードマップ</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-24">
+
+        <!-- SECTION 1: MARKET TRENDS -->
+        <section id="trends" class="scroll-mt-28">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1 space-y-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-stone-800 mb-4">市場規模推移と予測</h2>
+                        <div class="h-1 w-20 bg-red-300 rounded-full mb-6"></div>
+                        <p class="text-stone-600 leading-relaxed mb-6">
+                            2021年のコロナ禍による底打ちから、市場は回復基調にあります。原材料費高騰による価格転嫁が市場規模（金額ベース）を押し上げる一方、2025年以降は実質的な需要回復とインバウンド消費が成長を牽引します。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                        <h4 class="font-bold text-stone-700 mb-3 text-sm uppercase tracking-wide">Key Insight</h4>
+                        <div class="flex items-start gap-3">
+                            <span class="text-2xl">📈</span>
+                            <p class="text-sm text-stone-500">
+                                2024年の価格改定ラッシュ後も消費は底堅く、「たまの贅沢」としての地位を確立。2030年にかけて年平均1.8%の緩やかな成長が予測されます。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interaction Controls -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-stone-400 uppercase">表示データ切り替え</label>
+                        <div class="flex bg-stone-100 rounded-lg p-1">
+                            <button onclick="updateTrendChart('size')" id="btn-trend-size" class="flex-1 py-2 rounded-md text-sm font-bold bg-white shadow-sm text-stone-800 transition-all">市場規模 (兆円)</button>
+                            <button onclick="updateTrendChart('growth')" id="btn-trend-growth" class="flex-1 py-2 rounded-md text-sm font-medium text-stone-500 hover:text-stone-700 transition-all">成長率 (%)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100 flex flex-col justify-center">
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <p id="trend-desc" class="text-center text-sm text-stone-400 mt-4">2021-2024: 実績・見込 | 2025-2030: 予測値</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MARKET COMPOSITION -->
+        <section id="composition" class="scroll-mt-28">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-stone-800 mb-4">部門別シェア構成</h2>
+                <div class="h-1 w-20 bg-green-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-stone-600">
+                    洋菓子が市場の主役ですが、アイスクリーム部門の成長と和菓子の再評価（インバウンド需要）が注目されています。グラフの各セクションをクリックして詳細を確認してください。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-3xl shadow-sm border border-stone-100 p-6 md:p-12">
+                <!-- Interactive Donut -->
+                <div class="order-2 md:order-1 flex justify-center">
+                    <div class="chart-container" style="max-height: 320px;">
+                        <canvas id="shareChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detail Panel -->
+                <div class="order-1 md:order-2">
+                    <div id="category-detail" class="bg-stone-50 rounded-2xl p-8 border border-stone-200 transition-all duration-300">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span id="detail-icon" class="text-3xl">🍰</span>
+                            <h3 id="detail-title" class="text-2xl font-bold text-stone-800">洋菓子</h3>
+                            <span id="detail-percent" class="ml-auto text-xl font-bold text-red-400">43%</span>
+                        </div>
+                        <p id="detail-text" class="text-stone-600 leading-relaxed mb-6">
+                            生菓子、焼き菓子、チョコレートを含む最大市場。専門店とコンビニスイーツの二極化が進む。高級チョコレート需要が堅調。
+                        </p>
+                        
+                        <h4 class="text-xs font-bold text-stone-400 uppercase mb-3">注目トレンド</h4>
+                        <ul id="detail-trends" class="space-y-2">
+                            <li class="flex items-center gap-2 text-sm text-stone-700"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>ご褒美需要の定着</li>
+                            <li class="flex items-center gap-2 text-sm text-stone-700"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>原材料高騰による単価アップ</li>
+                        </ul>
+                    </div>
+                    <p class="text-xs text-stone-400 mt-4 text-center md:text-left">※グラフのエリアをクリックすると詳細が切り替わります</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: STRATEGIC LANDSCAPE (Tabs) -->
+        <section id="strategy" class="scroll-mt-28">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 border-b border-stone-200 pb-2">
+                <div>
+                    <h2 class="text-3xl font-bold text-stone-800 mb-2">戦略環境分析</h2>
+                    <p class="text-stone-500 text-sm">マクロ（PEST）とミクロ（3C）の両面から市場環境を俯瞰します。</p>
+                </div>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <button onclick="switchTab('pest')" id="tab-pest" class="tab-btn active pb-2 px-2 text-stone-500 hover:text-stone-800 transition-all">PEST分析 (マクロ)</button>
+                    <button onclick="switchTab('3c')" id="tab-3c" class="tab-btn pb-2 px-2 text-stone-500 hover:text-stone-800 transition-all">3C分析 (ミクロ)</button>
+                </div>
+            </div>
+
+            <!-- PEST Content -->
+            <div id="content-pest" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in">
+                <!-- Politics -->
+                <div class="bg-white p-6 rounded-xl border-t-4 border-blue-400 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-blue-400 font-bold text-5xl opacity-20 absolute right-6 top-6">P</div>
+                    <h3 class="font-bold text-lg text-stone-800 mb-3 relative z-10">Politics<br><span class="text-xs font-normal text-stone-400">政治・法律</span></h3>
+                    <ul class="text-sm space-y-3 text-stone-600 relative z-10">
+                        <li class="pl-3 border-l-2 border-blue-100">食品表示法の厳格化（アレルギー等）</li>
+                        <li class="pl-3 border-l-2 border-blue-100">健康増進法による糖質表示の重要性増</li>
+                        <li class="pl-3 border-l-2 border-blue-100">プラスチック資源循環法対応</li>
+                    </ul>
+                </div>
+                <!-- Economy -->
+                <div class="bg-white p-6 rounded-xl border-t-4 border-green-400 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-green-400 font-bold text-5xl opacity-20 absolute right-6 top-6">E</div>
+                    <h3 class="font-bold text-lg text-stone-800 mb-3 relative z-10">Economy<br><span class="text-xs font-normal text-stone-400">経済</span></h3>
+                    <ul class="text-sm space-y-3 text-stone-600 relative z-10">
+                        <li class="pl-3 border-l-2 border-green-100">円安による輸入食材（カカオ等）高騰</li>
+                        <li class="pl-3 border-l-2 border-green-100">実質賃金変動による節約志向</li>
+                        <li class="pl-3 border-l-2 border-green-100">インバウンド消費の拡大</li>
+                    </ul>
+                </div>
+                <!-- Society -->
+                <div class="bg-white p-6 rounded-xl border-t-4 border-red-400 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-red-400 font-bold text-5xl opacity-20 absolute right-6 top-6">S</div>
+                    <h3 class="font-bold text-lg text-stone-800 mb-3 relative z-10">Society<br><span class="text-xs font-normal text-stone-400">社会</span></h3>
+                    <ul class="text-sm space-y-3 text-stone-600 relative z-10">
+                        <li class="pl-3 border-l-2 border-red-100">少子高齢化と単身世帯の増加（個食）</li>
+                        <li class="pl-3 border-l-2 border-red-100">「ご褒美消費」の定着</li>
+                        <li class="pl-3 border-l-2 border-red-100">SDGs・エシカル消費への関心</li>
+                    </ul>
+                </div>
+                <!-- Technology -->
+                <div class="bg-white p-6 rounded-xl border-t-4 border-yellow-400 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-yellow-400 font-bold text-5xl opacity-20 absolute right-6 top-6">T</div>
+                    <h3 class="font-bold text-lg text-stone-800 mb-3 relative z-10">Technology<br><span class="text-xs font-normal text-stone-400">技術</span></h3>
+                    <ul class="text-sm space-y-3 text-stone-600 relative z-10">
+                        <li class="pl-3 border-l-2 border-yellow-100">フードテック（代替卵・植物性ミルク）</li>
+                        <li class="pl-3 border-l-2 border-yellow-100">冷凍技術進化による流通革命</li>
+                        <li class="pl-3 border-l-2 border-yellow-100">AIによる需要予測・ロス削減</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3C Content (Hidden by default) -->
+            <div id="content-3c" class="hidden grid grid-cols-1 md:grid-cols-3 gap-8 animate-fade-in">
+                <!-- Customer -->
+                <div class="bg-stone-50 rounded-2xl p-8 text-center hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-sm mx-auto mb-6 group-hover:scale-110 transition-transform">👤</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-4">Customer<br><span class="text-sm font-normal text-stone-500">市場・顧客</span></h3>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                        「健康」と「贅沢」の二極化。<br>
+                        SNS映えなどの体験価値を重視し、冷凍スイーツへの抵抗感が薄れている。
+                    </p>
+                </div>
+                <!-- Competitor -->
+                <div class="bg-stone-50 rounded-2xl p-8 text-center hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-sm mx-auto mb-6 group-hover:scale-110 transition-transform">🏢</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-4">Competitor<br><span class="text-sm font-normal text-stone-500">競合</span></h3>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                        業界の垣根が消失。<br>
+                        コンビニスイーツの高品質化、回転寿司やカフェなどの異業種参入が激化。
+                    </p>
+                </div>
+                <!-- Company -->
+                <div class="bg-stone-50 rounded-2xl p-8 text-center hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-sm mx-auto mb-6 group-hover:scale-110 transition-transform">🏭</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-4">Company<br><span class="text-sm font-normal text-stone-500">自社（業界）</span></h3>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                        ブランド力と技術力の強化。<br>
+                        DXによる効率化と、海外輸出モデルの構築が生存のカギ。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FIVE FORCES (Radar) -->
+        <section id="competition" class="scroll-mt-28">
+            <div class="bg-stone-800 text-stone-100 rounded-3xl p-8 md:p-12 overflow-hidden relative">
+                <!-- Decorative Circle -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-stone-700 rounded-full mix-blend-overlay opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6 text-white">ファイブフォース分析</h2>
+                        <p class="text-stone-300 mb-8 leading-relaxed">
+                            競争環境は厳しさを増しています。特に原材料高騰による「売り手の交渉力」が極めて高く、利益確保が課題です。また、コンビニ等の品質向上により「業界内の競合」と「代替品の脅威」が高いレベルで拮抗しています。
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center border-b border-stone-700 pb-2">
+                                <span class="text-red-300 font-bold">売り手の交渉力</span>
+                                <span class="text-xs bg-red-900 text-red-100 px-2 py-1 rounded">脅威度: 5/5</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-stone-700 pb-2">
+                                <span class="text-yellow-300 font-bold">業界内の競合</span>
+                                <span class="text-xs bg-yellow-900 text-yellow-100 px-2 py-1 rounded">脅威度: 4/5</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-stone-700 pb-2">
+                                <span class="text-green-300 font-bold">代替品の脅威</span>
+                                <span class="text-xs bg-green-900 text-green-100 px-2 py-1 rounded">脅威度: 4/5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-stone-900/50 rounded-2xl p-4 flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="forcesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: SWOT MATRIX -->
+        <section id="swot" class="scroll-mt-28">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-stone-800">SWOT分析</h2>
+                <p class="text-stone-500 mt-2">内部要因（強み・弱み）と外部要因（機会・脅威）の掛け合わせ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <!-- Strengths -->
+                <div class="swot-card bg-white p-8 rounded-2xl shadow-sm border-l-4 border-red-400">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4 flex items-center">
+                        <span class="bg-red-100 text-red-600 py-1 px-3 rounded text-sm mr-3 font-bold">S</span> Strengths (強み)
+                    </h3>
+                    <ul class="space-y-3 text-stone-600 text-sm">
+                        <li class="flex items-start"><span class="mr-2 text-red-400">✓</span>世界トップレベルの品質管理と安全性</li>
+                        <li class="flex items-start"><span class="mr-2 text-red-400">✓</span>和洋折衷の独自の商品開発力</li>
+                        <li class="flex items-start"><span class="mr-2 text-red-400">✓</span>繊細な包装技術とブランドストーリー</li>
+                    </ul>
+                </div>
+
+                <!-- Weaknesses -->
+                <div class="swot-card bg-white p-8 rounded-2xl shadow-sm border-l-4 border-stone-400">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4 flex items-center">
+                        <span class="bg-stone-200 text-stone-600 py-1 px-3 rounded text-sm mr-3 font-bold">W</span> Weaknesses (弱み)
+                    </h3>
+                    <ul class="space-y-3 text-stone-600 text-sm">
+                        <li class="flex items-start"><span class="mr-2 text-stone-400">!</span>主要原材料（小麦・砂糖）の輸入依存</li>
+                        <li class="flex items-start"><span class="mr-2 text-stone-400">!</span>労働集約型で人手不足の影響大</li>
+                        <li class="flex items-start"><span class="mr-2 text-stone-400">!</span>短い賞味期限による廃棄ロス</li>
+                    </ul>
+                </div>
+
+                <!-- Opportunities -->
+                <div class="swot-card bg-white p-8 rounded-2xl shadow-sm border-l-4 border-green-500">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4 flex items-center">
+                        <span class="bg-green-100 text-green-600 py-1 px-3 rounded text-sm mr-3 font-bold">O</span> Opportunities (機会)
+                    </h3>
+                    <ul class="space-y-3 text-stone-600 text-sm">
+                        <li class="flex items-start"><span class="mr-2 text-green-500">↗</span>インバウンド需要の継続的拡大</li>
+                        <li class="flex items-start"><span class="mr-2 text-green-500">↗</span>冷凍技術進化による輸出エリア拡大</li>
+                        <li class="flex items-start"><span class="mr-2 text-green-500">↗</span>健康志向（グルテンフリー等）市場</li>
+                    </ul>
+                </div>
+
+                <!-- Threats -->
+                <div class="swot-card bg-white p-8 rounded-2xl shadow-sm border-l-4 border-stone-800">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4 flex items-center">
+                        <span class="bg-stone-700 text-stone-100 py-1 px-3 rounded text-sm mr-3 font-bold">T</span> Threats (脅威)
+                    </h3>
+                    <ul class="space-y-3 text-stone-600 text-sm">
+                        <li class="flex items-start"><span class="mr-2 text-stone-800">⚠</span>人口減少による国内市場縮小</li>
+                        <li class="flex items-start"><span class="mr-2 text-stone-800">⚠</span>気候変動による農作物不作</li>
+                        <li class="flex items-start"><span class="mr-2 text-stone-800">⚠</span>物流問題によるコスト増</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ROADMAP (Vertical Timeline) -->
+        <section id="roadmap" class="scroll-mt-28 mb-20">
+            <h2 class="text-3xl font-bold text-stone-800 mb-12 text-center">2030年へのロードマップ</h2>
+            
+            <div class="relative max-w-3xl mx-auto timeline-line">
+                <!-- 2025 -->
+                <div class="relative flex items-center justify-between mb-12">
+                    <div class="hidden md:block w-5/12 text-right pr-8">
+                        <h4 class="font-bold text-lg text-stone-800">価格転嫁と価値再定義</h4>
+                        <p class="text-sm text-stone-500 mt-2">安売り競争からの脱却。高付加価値商品への完全シフト。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-white border-4 border-red-400 flex items-center justify-center font-bold text-xs shadow-md z-10">2025</div>
+                    <div class="w-full md:w-5/12 pl-8 md:pl-8">
+                        <div class="md:hidden mb-2">
+                             <h4 class="font-bold text-lg text-stone-800">価格転嫁と価値再定義</h4>
+                             <p class="text-sm text-stone-500">安売り競争からの脱却。</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-stone-100">
+                             <span class="text-xs font-bold text-red-400 uppercase">Milestone</span>
+                             <p class="text-sm mt-1">原材料高騰への対応完了フェーズ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2026-27 -->
+                <div class="relative flex items-center justify-between mb-12 flex-row-reverse md:flex-row">
+                    <div class="w-full md:w-5/12 pr-0 md:pr-8 text-left md:text-right pl-12 md:pl-0">
+                         <div class="md:hidden mb-2">
+                             <h4 class="font-bold text-lg text-stone-800">フードテック本格導入</h4>
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow-sm border border-stone-100">
+                             <span class="text-xs font-bold text-green-500 uppercase">Milestone</span>
+                             <p class="text-sm mt-1">植物性代替原料やAI需要予測の標準化</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-white border-4 border-green-500 flex items-center justify-center font-bold text-xs shadow-md z-10">26-27</div>
+                    <div class="hidden md:block w-5/12 pl-8">
+                        <h4 class="font-bold text-lg text-stone-800">フードテック本格導入</h4>
+                        <p class="text-sm text-stone-500 mt-2">ロス削減とサステナビリティがブランド価値に。</p>
+                    </div>
+                </div>
+
+                 <!-- 2030 -->
+                 <div class="relative flex items-center justify-between">
+                    <div class="hidden md:block w-5/12 text-right pr-8">
+                        <h4 class="font-bold text-lg text-stone-800">次世代スイーツ市場</h4>
+                        <p class="text-sm text-stone-500 mt-2">パーソナライズ健康スイーツと伝統的高級品の二極化。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-white border-4 border-stone-800 flex items-center justify-center font-bold text-xs shadow-md z-10 text-stone-800">2030</div>
+                    <div class="w-full md:w-5/12 pl-8 md:pl-8">
+                        <div class="md:hidden mb-2">
+                             <h4 class="font-bold text-lg text-stone-800">次世代スイーツ市場</h4>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-stone-100">
+                             <span class="text-xs font-bold text-stone-800 uppercase">Goal</span>
+                             <p class="text-sm mt-1">グローバルブランド化と個別最適化の達成</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 py-12 text-center text-sm">
+        <div class="container mx-auto px-4">
+            <p class="mb-4 text-stone-500">JAPANESE DESSERT MARKET INSIGHT REPORT 2025</p>
+            <p>&copy; 2025 Market Analysis Division. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA STORAGE ---
+        const categoryData = {
+            western: {
+                title: "洋菓子",
+                percent: "43%",
+                text: "生菓子、焼き菓子、チョコレートを含む最大市場。専門店とコンビニスイーツの二極化が進む。高級チョコレート需要が堅調。",
+                trends: ["ご褒美需要の定着", "原材料高騰による単価アップ"],
+                color: "#D46A6A"
+            },
+            japanese: {
+                title: "和菓子",
+                percent: "24%",
+                text: "インバウンド需要で「ヘルシーなスイーツ」として再評価。若年層向けの「ネオ和菓子」もトレンド。",
+                trends: ["インバウンド人気", "伝統とモダンの融合"],
+                color: "#88B04B"
+            },
+            ice: {
+                title: "アイスクリーム",
+                percent: "23%",
+                text: "夏だけでなく通年消費されるデザートへ。プレミアムアイスとマルチパックの需要が堅調に推移。",
+                trends: ["冬アイス定着", "高付加価値化"],
+                color: "#E8C35C"
+            },
+            other: {
+                title: "その他",
+                percent: "10%",
+                text: "ヨーグルト、プリン、ゼリーなど。健康機能性表示食品としての側面も強化されている。",
+                trends: ["健康機能性", "朝食需要"],
+                color: "#7CAFC2"
+            }
+        };
+
+        // --- CHART CONFIGURATION & UTILS ---
+        Chart.defaults.font.family = "'Zen Kaku Gothic New', sans-serif";
+        Chart.defaults.color = '#8C8480';
+        
+        // Label wrapping utility
+        function splitLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            return str.match(new RegExp('.{1,' + maxLen + '}', 'g'));
+        }
+
+        // Common Tooltip Config
+        const tooltipConfig = {
+            backgroundColor: 'rgba(74, 64, 58, 0.9)',
+            titleFont: { family: "'Shippori Mincho', serif" },
+            padding: 12,
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) return label.join('');
+                    return label;
+                }
+            }
+        };
+
+        // --- CHART 1: TRENDS (LINE) ---
+        const trendCtx = document.getElementById('trendChart').getContext('2d');
+        const trendDataSize = [2.15, 2.22, 2.28, 2.35, 2.40, 2.44, 2.48, 2.51, 2.55, 2.58];
+        const trendDataGrowth = [null, 3.2, 2.7, 3.0, 2.1, 1.7, 1.6, 1.2, 1.6, 1.2]; // Dummy growth rates derived roughly
+
+        let trendChart = new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: ['2021', '2022', '2023', '2024(見込)', '2025(予測)', '2026', '2027', '2028', '2029', '2030'],
+                datasets: [{
+                    label: '市場規模 (兆円)',
+                    data: trendDataSize,
+                    borderColor: '#D46A6A', // Strawberry
+                    backgroundColor: 'rgba(212, 106, 106, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#D46A6A',
+                    pointRadius: 6,
+                    fill: true,
+                    tension: 0.3,
+                    segment: {
+                        borderDash: ctx => ctx.p0.parsed.x >= 3 ? [5, 5] : undefined
+                    }
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipConfig
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 2.0,
+                        grid: { color: '#F5F5F4' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        function updateTrendChart(type) {
+            // Update active button state
+            document.getElementById('btn-trend-size').classList.toggle('bg-white', type === 'size');
+            document.getElementById('btn-trend-size').classList.toggle('shadow-sm', type === 'size');
+            document.getElementById('btn-trend-size').classList.toggle('text-stone-800', type === 'size');
+            document.getElementById('btn-trend-size').classList.toggle('text-stone-500', type !== 'size');
+
+            document.getElementById('btn-trend-growth').classList.toggle('bg-white', type === 'growth');
+            document.getElementById('btn-trend-growth').classList.toggle('shadow-sm', type === 'growth');
+            document.getElementById('btn-trend-growth').classList.toggle('text-stone-800', type === 'growth');
+            document.getElementById('btn-trend-growth').classList.toggle('text-stone-500', type !== 'growth');
+
+            // Update Chart Data
+            if (type === 'size') {
+                trendChart.data.datasets[0].data = trendDataSize;
+                trendChart.data.datasets[0].label = '市場規模 (兆円)';
+                trendChart.data.datasets[0].borderColor = '#D46A6A';
+                trendChart.data.datasets[0].backgroundColor = 'rgba(212, 106, 106, 0.1)';
+                trendChart.data.datasets[0].pointBorderColor = '#D46A6A';
+                trendChart.options.scales.y.min = 2.0;
+                document.getElementById('trend-desc').innerText = "2021-2024: 実績・見込 | 2025-2030: 予測値";
+            } else {
+                trendChart.data.datasets[0].data = trendDataGrowth;
+                trendChart.data.datasets[0].label = '成長率 (%)';
+                trendChart.data.datasets[0].borderColor = '#88B04B'; // Matcha for growth
+                trendChart.data.datasets[0].backgroundColor = 'rgba(136, 176, 75, 0.1)';
+                trendChart.data.datasets[0].pointBorderColor = '#88B04B';
+                trendChart.options.scales.y.min = 0;
+                document.getElementById('trend-desc').innerText = "前年比成長率推移";
+            }
+            trendChart.update();
+        }
+
+        // --- CHART 2: SHARE (DOUGHNUT) ---
+        const shareCtx = document.getElementById('shareChart').getContext('2d');
+        const shareChart = new Chart(shareCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['洋菓子', '和菓子', 'アイスクリーム', 'その他'],
+                datasets: [{
+                    data: [43, 24, 23, 10],
+                    backgroundColor: ['#D46A6A', '#88B04B', '#E8C35C', '#7CAFC2'],
+                    borderWidth: 0,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } },
+                    tooltip: tooltipConfig
+                },
+                onClick: (e, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        const keys = ['western', 'japanese', 'ice', 'other'];
+                        updateDetailPanel(keys[index]);
+                    }
+                }
+            }
+        });
+
+        function updateDetailPanel(key) {
+            const data = categoryData[key];
+            const panel = document.getElementById('category-detail');
+            
+            // Fade out effect manually
+            panel.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                document.getElementById('detail-title').innerText = data.title;
+                document.getElementById('detail-title').style.color = "#4A403A";
+                document.getElementById('detail-percent').innerText = data.percent;
+                document.getElementById('detail-percent').style.color = data.color;
+                document.getElementById('detail-text').innerText = data.text;
+                
+                // Update icons based on category
+                const icons = { western: '🍰', japanese: '🍵', ice: '🍦', other: '🍮' };
+                document.getElementById('detail-icon').innerText = icons[key];
+
+                const list = document.getElementById('detail-trends');
+                list.innerHTML = '';
+                data.trends.forEach(trend => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-center gap-2 text-sm text-stone-700";
+                    li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background-color: ${data.color}"></span>${trend}`;
+                    list.appendChild(li);
+                });
+                
+                panel.style.opacity = '1';
+            }, 200);
+        }
+
+        // --- CHART 3: FIVE FORCES (RADAR) ---
+        const forcesCtx = document.getElementById('forcesChart').getContext('2d');
+        
+        // Wrap labels for Radar
+        const radarLabelsRaw = ['新規参入の脅威', '売り手の交渉力', '買い手の交渉力', '代替品の脅威', '業界内の競合'];
+        const radarLabels = radarLabelsRaw.map(l => splitLabel(l, 8));
+
+        new Chart(forcesCtx, {
+            type: 'radar',
+            data: {
+                labels: radarLabels,
+                datasets: [{
+                    label: '脅威レベル (1-5)',
+                    data: [3, 5, 3.5, 4, 4.5],
+                    backgroundColor: 'rgba(232, 195, 92, 0.2)', // Yellow tint
+                    borderColor: '#E8C35C',
+                    pointBackgroundColor: '#FFFFFF',
+                    pointBorderColor: '#E8C35C',
+                    borderWidth: 2,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: { color: '#E5E5E5', font: { size: 11 } },
+                        ticks: { display: false, max: 5 },
+                        min: 0,
+                        max: 5
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+        // --- INTERACTION LOGIC ---
+        
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            
+            // Update Active Nav State
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            // Ideally identify which button was clicked, simpler approach here:
+            event.target.classList.add('active');
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            // Buttons
+            document.getElementById('tab-pest').classList.toggle('active', tabId === 'pest');
+            document.getElementById('tab-3c').classList.toggle('active', tabId === '3c');
+            
+            // Content
+            const pestContent = document.getElementById('content-pest');
+            const c3Content = document.getElementById('content-3c');
+            
+            if (tabId === 'pest') {
+                c3Content.classList.add('hidden');
+                pestContent.classList.remove('hidden');
+            } else {
+                pestContent.classList.add('hidden');
+                c3Content.classList.remove('hidden');
+                c3Content.classList.add('grid'); // Restore grid layout
+            }
+        }
+
+        // Initialize detailed view default
+        updateDetailPanel('western');
+
+    </script>
+</body>
+<!-- Chosen Palette: Warm Neutrals & Matcha/Berry Accents -->
+<!-- Application Structure Plan: Dashboard style single-page app. Sticky navigation for easy access to 6 core sections. 
+     Structure moves from Macro (Trends) -> Category Detail -> Strategic Analysis (PEST/3C) -> Competition (5 Forces) -> SWOT -> Future Roadmap. 
+     This flow builds understanding from "What is happening?" to "Why?" and "What's next?". -->
+<!-- Visualization & Content Choices: 
+     1. Trends -> Goal: Change -> Line Chart with toggles (Size vs Growth) -> Chart.js.
+     2. Categories -> Goal: Inform/Compare -> Interactive Doughnut Chart + Detail Card -> Chart.js + Vanilla JS DOM manipulation.
+     3. PEST/3C -> Goal: Organize -> Tabbed Cards Grid -> HTML/Tailwind + JS Tabs.
+     4. 5 Forces -> Goal: Relationships/Intensity -> Radar Chart (Dark Mode for contrast) -> Chart.js.
+     5. SWOT -> Goal: Analysis -> 2x2 Grid Cards -> HTML/Tailwind.
+     6. Roadmap -> Goal: Change/Process -> Vertical Timeline -> HTML/CSS. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</html>
